@@ -1,0 +1,54 @@
+{
+  "corpus_type": "deterministic_synthetic_replay_benchmark",
+  "transparency_notice": "Controlled synthetic payment-stream replay corpus engineered to validate S_stream formal bounds, burst stability, and rare-tail (<0.5%) protocol metrics; not production payment network telemetry (Section 6).",
+  "seed": 20260417,
+  "base_fraud_rate_target": 0.0032,
+  "splits": {
+    "train": {
+      "count": 16000,
+      "positives": 72,
+      "prevalence": 0.0045,
+      "categories": {
+        "card_testing_burst": 40,
+        "impossible_travel_ato": 22,
+        "friendly_fraud_borderline": 10
+      },
+      "sha256": "6a68398ab8117e717698a17294b3c468e690d00cebd1fa3cbdcdbf734e9a2c03"
+    },
+    "val": {
+      "count": 4000,
+      "positives": 29,
+      "prevalence": 0.00725,
+      "categories": {
+        "impossible_travel_ato": 6,
+        "friendly_fraud_borderline": 1,
+        "card_testing_burst": 22
+      },
+      "sha256": "e07d290e5d1ff3a265a1fa76e55f7fd3d41e17a852a4e52e0368b31bb29a7246"
+    },
+    "test_pre_drift": {
+      "count": 6000,
+      "positives": 27,
+      "prevalence": 0.0045,
+      "categories": {
+        "impossible_travel_ato": 7,
+        "card_testing_burst": 12,
+        "friendly_fraud_borderline": 8
+      },
+      "sha256": "520976a64d759ac523c453004fd3b770f42d85c270d9b3f40ac92e9d3f8c8593"
+    },
+    "test_post_drift": {
+      "count": 6000,
+      "positives": 31,
+      "prevalence": 0.005167,
+      "categories": {
+        "card_testing_burst": 12,
+        "friendly_fraud_borderline": 4,
+        "merchant_collusion_cluster": 5,
+        "slow_burn_multi_mcc": 9,
+        "impossible_travel_ato": 1
+      },
+      "sha256": "35c4c32cc74f4996029eb8c173ee7e604a5bb6f566297c25173c28bda7fae1d7"
+    }
+  }
+}

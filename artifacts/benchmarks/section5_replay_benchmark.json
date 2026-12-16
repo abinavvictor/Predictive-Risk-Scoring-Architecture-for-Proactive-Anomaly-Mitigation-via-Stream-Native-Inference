@@ -1,0 +1,418 @@
+{
+  "protocol": "Section 5 Deterministic Replay Evaluation Protocol (S_stream)",
+  "transparency_notice": "All metrics reported below are executed reproducibly on the hash-locked local synthetic replay corpus (artifacts/replay_corpus/corpus_manifest.json) with real ONNX Runtime inference and wall-clock deadline guards. Production payment-gateway replay benchmarks remain deferred pending live processor access (Section 6).",
+  "config": {
+    "w_commit_ms": 85.0,
+    "delta_io_ms": 4.0,
+    "epsilon_det_ms": 3.0,
+    "kappa_safety_factor": 1.5,
+    "tau_low": 0.25,
+    "tau_high": 0.75,
+    "tau_unc": 0.22
+  },
+  "eval_corpus_summary": {
+    "total_eval_events": 12000,
+    "pre_drift_events": 6000,
+    "post_drift_events": 6000,
+    "total_chargebacks": 58,
+    "overall_prevalence": 0.004833,
+    "tier2_escalations_processed": 44,
+    "tier2_escalation_rate": 0.00367
+  },
+  "nominal_latency_compliance": {
+    "tier1_only_sync_ms": {
+      "count": 12000,
+      "mean_ms": 0.3356,
+      "p50_ms": 0.3186,
+      "p95_ms": 0.4406,
+      "p99_ms": 0.5821,
+      "p99_9_ms": 0.9227,
+      "max_ms": 2.207,
+      "w_commit_ms": 85.0,
+      "deadline_violations": 0,
+      "deadline_violation_rate": 0.0
+    },
+    "treatment_dual_tier_sync_ms": {
+      "count": 12000,
+      "mean_ms": 0.375,
+      "p50_ms": 0.3202,
+      "p95_ms": 0.5432,
+      "p99_ms": 0.8448,
+      "p99_9_ms": 4.1167,
+      "max_ms": 122.3002,
+      "w_commit_ms": 85.0,
+      "deadline_violations": 1,
+      "deadline_violation_rate": 8.3e-05
+    },
+    "tier2_async_auditor_ms": {
+      "count": 44,
+      "mean_ms": 0.0088,
+      "p50_ms": 0.0079,
+      "p95_ms": 0.0144,
+      "p99_ms": 0.0223,
+      "p99_9_ms": 0.0255,
+      "max_ms": 0.0259,
+      "w_commit_ms": 5000.0,
+      "deadline_violations": 0,
+      "deadline_violation_rate": 0.0
+    }
+  },
+  "burst_load_stress_tests": {
+    "1x": {
+      "burst_multiplier": 1,
+      "injected_spike_probability": 0.015,
+      "injected_spike_latency_ms": 120.0,
+      "baseline2_unbounded": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 3.2131,
+          "p50_ms": 0.3814,
+          "p95_ms": 0.8972,
+          "p99_ms": 121.7021,
+          "p99_9_ms": 122.2857,
+          "max_ms": 122.393,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 8,
+          "deadline_violation_rate": 0.022857
+        },
+        "consumer_group_rebalances": 0,
+        "injected_spikes_realized": 8
+      },
+      "treatment_sstream": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 0.763,
+          "p50_ms": 0.3675,
+          "p95_ms": 1.0695,
+          "p99_ms": 2.5625,
+          "p99_9_ms": 33.7025,
+          "max_ms": 33.9384,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 0,
+          "deadline_violation_rate": 0.0
+        },
+        "consumer_group_rebalances": 0,
+        "backpressure_pause_calls": 0,
+        "backpressure_resume_calls": 0,
+        "backpressure_shed_events": 0,
+        "injected_spikes_realized": 3
+      }
+    },
+    "5x": {
+      "burst_multiplier": 5,
+      "injected_spike_probability": 0.055,
+      "injected_spike_latency_ms": 150.0,
+      "baseline2_unbounded": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 7.5638,
+          "p50_ms": 0.5781,
+          "p95_ms": 2.0819,
+          "p99_ms": 152.3391,
+          "p99_9_ms": 157.6326,
+          "max_ms": 160.2502,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 16,
+          "deadline_violation_rate": 0.045714
+        },
+        "consumer_group_rebalances": 5,
+        "injected_spikes_realized": 16
+      },
+      "treatment_sstream": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 1.3714,
+          "p50_ms": 0.5557,
+          "p95_ms": 1.5801,
+          "p99_ms": 29.4619,
+          "p99_9_ms": 39.8002,
+          "max_ms": 43.2722,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 0,
+          "deadline_violation_rate": 0.0
+        },
+        "consumer_group_rebalances": 0,
+        "backpressure_pause_calls": 12,
+        "backpressure_resume_calls": 12,
+        "backpressure_shed_events": 108,
+        "injected_spikes_realized": 10
+      }
+    },
+    "10x": {
+      "burst_multiplier": 10,
+      "injected_spike_probability": 0.11,
+      "injected_spike_latency_ms": 190.0,
+      "baseline2_unbounded": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 25.367,
+          "p50_ms": 0.9179,
+          "p95_ms": 192.0803,
+          "p99_ms": 192.5847,
+          "p99_9_ms": 192.8042,
+          "max_ms": 192.8363,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 45,
+          "deadline_violation_rate": 0.128571
+        },
+        "consumer_group_rebalances": 5,
+        "injected_spikes_realized": 45
+      },
+      "treatment_sstream": {
+        "latency": {
+          "count": 350,
+          "mean_ms": 1.6176,
+          "p50_ms": 0.1932,
+          "p95_ms": 2.0907,
+          "p99_ms": 32.54,
+          "p99_9_ms": 44.0215,
+          "max_ms": 48.3029,
+          "w_commit_ms": 85.0,
+          "deadline_violations": 0,
+          "deadline_violation_rate": 0.0
+        },
+        "consumer_group_rebalances": 0,
+        "backpressure_pause_calls": 20,
+        "backpressure_resume_calls": 19,
+        "backpressure_shed_events": 184,
+        "injected_spikes_realized": 14
+      }
+    }
+  },
+  "tail_distribution_anomaly_recall": {
+    "overall": {
+      "ablation_tier1_only": {
+        "n_total": 12000,
+        "n_positives": 58,
+        "prevalence": 0.004833,
+        "auprc": 0.73576,
+        "auprc_ci95": [
+          0.63389,
+          0.82992
+        ],
+        "roc_auc": 0.9864,
+        "recall_at_1pct_fpr": 0.84483,
+        "recall_at_1pct_fpr_ci95": [
+          0.74138,
+          0.93103
+        ]
+      },
+      "treatment_dual_tier": {
+        "n_total": 12000,
+        "n_positives": 58,
+        "prevalence": 0.004833,
+        "auprc": 0.72009,
+        "auprc_ci95": [
+          0.61912,
+          0.8178
+        ],
+        "roc_auc": 0.98641,
+        "recall_at_1pct_fpr": 0.84483,
+        "recall_at_1pct_fpr_ci95": [
+          0.74138,
+          0.93103
+        ]
+      }
+    },
+    "pre_drift_split": {
+      "ablation_tier1_only": {
+        "n_total": 6000,
+        "n_positives": 27,
+        "prevalence": 0.0045,
+        "auprc": 0.90511,
+        "auprc_ci95": [
+          0.82595,
+          0.96609
+        ],
+        "roc_auc": 0.99945,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "treatment_dual_tier": {
+        "n_total": 6000,
+        "n_positives": 27,
+        "prevalence": 0.0045,
+        "auprc": 0.89186,
+        "auprc_ci95": [
+          0.80118,
+          0.96061
+        ],
+        "roc_auc": 0.99942,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "post_concept_drift_split": {
+      "ablation_tier1_only": {
+        "n_total": 6000,
+        "n_positives": 31,
+        "prevalence": 0.005167,
+        "auprc": 0.58796,
+        "auprc_ci95": [
+          0.42873,
+          0.74612
+        ],
+        "roc_auc": 0.97484,
+        "recall_at_1pct_fpr": 0.70968,
+        "recall_at_1pct_fpr_ci95": [
+          0.54839,
+          0.87097
+        ]
+      },
+      "treatment_dual_tier": {
+        "n_total": 6000,
+        "n_positives": 31,
+        "prevalence": 0.005167,
+        "auprc": 0.56865,
+        "auprc_ci95": [
+          0.40992,
+          0.73108
+        ],
+        "roc_auc": 0.97489,
+        "recall_at_1pct_fpr": 0.70968,
+        "recall_at_1pct_fpr_ci95": [
+          0.54839,
+          0.87097
+        ]
+      }
+    },
+    "stratified_by_rare_dispute_category": {
+      "card_testing_burst": {
+        "count": 24,
+        "prevalence_in_eval": 0.002,
+        "baseline1_reactive_rate": 0.0,
+        "ablation_tier1_strict_hold_rate": 0.9167,
+        "ablation_tier1_any_intervention_rate": 1.0,
+        "treatment_dual_tier_mitigation_rate": 1.0
+      },
+      "friendly_fraud_borderline": {
+        "count": 12,
+        "prevalence_in_eval": 0.001,
+        "baseline1_reactive_rate": 0.0,
+        "ablation_tier1_strict_hold_rate": 0.3333,
+        "ablation_tier1_any_intervention_rate": 0.9167,
+        "treatment_dual_tier_mitigation_rate": 0.75
+      },
+      "impossible_travel_ato": {
+        "count": 8,
+        "prevalence_in_eval": 0.000667,
+        "baseline1_reactive_rate": 0.0,
+        "ablation_tier1_strict_hold_rate": 1.0,
+        "ablation_tier1_any_intervention_rate": 1.0,
+        "treatment_dual_tier_mitigation_rate": 1.0
+      },
+      "merchant_collusion_cluster": {
+        "count": 5,
+        "prevalence_in_eval": 0.000417,
+        "baseline1_reactive_rate": 0.0,
+        "ablation_tier1_strict_hold_rate": 0.0,
+        "ablation_tier1_any_intervention_rate": 0.6,
+        "treatment_dual_tier_mitigation_rate": 0.0
+      },
+      "slow_burn_multi_mcc": {
+        "count": 9,
+        "prevalence_in_eval": 0.00075,
+        "baseline1_reactive_rate": 0.0,
+        "ablation_tier1_strict_hold_rate": 0.0,
+        "ablation_tier1_any_intervention_rate": 0.2222,
+        "treatment_dual_tier_mitigation_rate": 0.1111
+      }
+    }
+  },
+  "pre_dispute_mitigation_and_friction": {
+    "baseline1_reactive_mitigation_rate": 0.0,
+    "ablation_tier1_strict_hold_mitigation_rate": 0.58621,
+    "ablation_tier1_any_intervention_mitigation_rate": 0.82759,
+    "treatment_dual_tier_mitigation_rate": 0.72414,
+    "benign_false_positive_rates": {
+      "ablation_tier1_strict_hold_fpr": 0.031402,
+      "ablation_tier1_any_intervention_fpr": 0.037096,
+      "treatment_dual_tier_mitigation_fpr": 0.033495
+    },
+    "paired_mcnemar_tests": {
+      "dual_tier_vs_baseline1_reactive": {
+        "n_paired_chargebacks": 58,
+        "rate_a": 0.72414,
+        "rate_b": 0.0,
+        "delta_rate_a_minus_b": 0.72414,
+        "contingency": {
+          "both_yes": 0,
+          "a_only": 42,
+          "b_only": 0,
+          "both_no": 16
+        },
+        "exact_p_value": 4.547473508864641e-13,
+        "chi2_corrected_stat": 40.0238,
+        "chi2_corrected_p_value": 2.508860896810461e-10,
+        "alpha": 0.05,
+        "significant_at_alpha": true,
+        "holm_bonferroni_p_value": 1.8189894035458565e-12,
+        "significant_after_holm": true
+      },
+      "dual_tier_vs_ablation_tier1_strict_hold": {
+        "n_paired_chargebacks": 58,
+        "rate_a": 0.72414,
+        "rate_b": 0.58621,
+        "delta_rate_a_minus_b": 0.13793,
+        "contingency": {
+          "both_yes": 34,
+          "a_only": 8,
+          "b_only": 0,
+          "both_no": 16
+        },
+        "exact_p_value": 0.0078125,
+        "chi2_corrected_stat": 6.125,
+        "chi2_corrected_p_value": 0.013328328780817578,
+        "alpha": 0.05,
+        "significant_at_alpha": true,
+        "holm_bonferroni_p_value": 0.015625,
+        "significant_after_holm": true
+      },
+      "ablation_tier1_strict_hold_vs_baseline1_reactive": {
+        "n_paired_chargebacks": 58,
+        "rate_a": 0.58621,
+        "rate_b": 0.0,
+        "delta_rate_a_minus_b": 0.58621,
+        "contingency": {
+          "both_yes": 0,
+          "a_only": 34,
+          "b_only": 0,
+          "both_no": 24
+        },
+        "exact_p_value": 1.1641532182693481e-10,
+        "chi2_corrected_stat": 32.0294,
+        "chi2_corrected_p_value": 1.5185595558797615e-08,
+        "alpha": 0.05,
+        "significant_at_alpha": true,
+        "holm_bonferroni_p_value": 3.4924596548080444e-10,
+        "significant_after_holm": true
+      },
+      "post_drift_dual_tier_vs_tier1_strict_hold": {
+        "n_paired_chargebacks": 31,
+        "rate_a": 0.54839,
+        "rate_b": 0.41935,
+        "delta_rate_a_minus_b": 0.12903,
+        "contingency": {
+          "both_yes": 13,
+          "a_only": 4,
+          "b_only": 0,
+          "both_no": 14
+        },
+        "exact_p_value": 0.125,
+        "chi2_corrected_stat": 2.25,
+        "chi2_corrected_p_value": 0.13361440253771584,
+        "alpha": 0.05,
+        "significant_at_alpha": false,
+        "holm_bonferroni_p_value": 0.125,
+        "significant_after_holm": false
+      }
+    }
+  },
+  "wall_clock_benchmark_seconds": 53.475
+}

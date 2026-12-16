@@ -1,0 +1,119 @@
+{
+  "validity_study_i_compaction_recovery": {
+    "study": "Section 6 Threat to Validity (i): RocksDB Recovery Time vs. Changelog Compaction Interval",
+    "events_ingested": 8000,
+    "num_partitions": 12,
+    "conditions": [
+      {
+        "policy": "no_compaction",
+        "compaction_interval_events": null,
+        "compaction_runs": 0,
+        "records_reclaimed": 0,
+        "single_partition_recovery": {
+          "partition_id": 0,
+          "records_replayed": 623,
+          "unique_cards_restored": 74,
+          "recovery_time_ms": 8.6769
+        },
+        "all_partitions_records_replayed": 8000,
+        "all_partitions_recovery_time_ms": 101.5952,
+        "exact_once_state_fidelity": true,
+        "probe_events_verified": 200,
+        "speedup_vs_uncompacted": 1.0
+      },
+      {
+        "policy": "compact_every_4000_events",
+        "compaction_interval_events": 4000,
+        "compaction_runs": 2,
+        "records_reclaimed": 7150,
+        "single_partition_recovery": {
+          "partition_id": 0,
+          "records_replayed": 74,
+          "unique_cards_restored": 74,
+          "recovery_time_ms": 2.3045
+        },
+        "all_partitions_records_replayed": 850,
+        "all_partitions_recovery_time_ms": 16.1153,
+        "exact_once_state_fidelity": true,
+        "probe_events_verified": 200,
+        "speedup_vs_uncompacted": 6.304
+      },
+      {
+        "policy": "compact_every_1000_events",
+        "compaction_interval_events": 1000,
+        "compaction_runs": 8,
+        "records_reclaimed": 7150,
+        "single_partition_recovery": {
+          "partition_id": 0,
+          "records_replayed": 74,
+          "unique_cards_restored": 74,
+          "recovery_time_ms": 1.0945
+        },
+        "all_partitions_records_replayed": 850,
+        "all_partitions_recovery_time_ms": 16.1923,
+        "exact_once_state_fidelity": true,
+        "probe_events_verified": 200,
+        "speedup_vs_uncompacted": 6.274
+      },
+      {
+        "policy": "compact_every_250_events",
+        "compaction_interval_events": 250,
+        "compaction_runs": 32,
+        "records_reclaimed": 7150,
+        "single_partition_recovery": {
+          "partition_id": 0,
+          "records_replayed": 74,
+          "unique_cards_restored": 74,
+          "recovery_time_ms": 1.019
+        },
+        "all_partitions_records_replayed": 850,
+        "all_partitions_recovery_time_ms": 87.1837,
+        "exact_once_state_fidelity": true,
+        "probe_events_verified": 200,
+        "speedup_vs_uncompacted": 1.165
+      }
+    ]
+  },
+  "validity_study_ii_feedback_bias": {
+    "study": "Section 6 Threat to Validity (ii): Tier-1 Retraining Feedback Bias under Tier-2 Holds",
+    "retrain_window_size": 10000,
+    "intercepted_count": 75,
+    "interception_rate": 0.0075,
+    "intercepted_true_precision": 0.70667,
+    "ips_exploration_rate": 0.15,
+    "regimes": {
+      "oracle_full_labels": {
+        "retrain_samples": 10000,
+        "retrain_positives": 56,
+        "collapsed_to_single_class": false,
+        "eval_auprc": 0.57881,
+        "eval_recall_at_1pct_fpr": 0.67742,
+        "eval_brier_score": 0.00361
+      },
+      "censored_drop_held": {
+        "retrain_samples": 9925,
+        "retrain_positives": 3,
+        "collapsed_to_single_class": false,
+        "eval_auprc": 0.06935,
+        "eval_recall_at_1pct_fpr": 0.06452,
+        "eval_brier_score": 0.004903
+      },
+      "naive_assume_held_fraud": {
+        "retrain_samples": 10000,
+        "retrain_positives": 78,
+        "collapsed_to_single_class": false,
+        "eval_auprc": 0.52282,
+        "eval_recall_at_1pct_fpr": 0.64516,
+        "eval_brier_score": 0.005628
+      },
+      "ips_corrected_retraining": {
+        "retrain_samples": 9933,
+        "retrain_positives": 9,
+        "collapsed_to_single_class": false,
+        "eval_auprc": 0.28993,
+        "eval_recall_at_1pct_fpr": 0.41935,
+        "eval_brier_score": 0.003983
+      }
+    }
+  }
+}
