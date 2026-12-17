@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="230" y="28" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">(A) Pre-Dispute Mitigation Rate (3 Seeds, 42k Events)</text>
+<text x="690" y="28" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">(B) Section 6 Retraining Feedback Bias (Post-Drift AUPRC)</text>
+<line x1="460" y1="20" x2="460" y2="365" stroke="#1e293b" stroke-width="1.5"/>
+<text x="20" y="66" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Baseline 1 (Reactive)</text>
+<rect x="20" y="74" width="235" height="24" rx="4" fill="#1e293b"/>
+<rect x="20" y="74" width="3.0" height="24" rx="4" fill="#64748b"/>
+<text x="264" y="90" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">0.0%</text>
+<text x="20" y="134" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Tier-1 SSM (Strict Hold)</text>
+<rect x="20" y="142" width="235" height="24" rx="4" fill="#1e293b"/>
+<rect x="20" y="142" width="120.5" height="24" rx="4" fill="#38bdf8"/>
+<text x="264" y="158" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">51.3%</text>
+<text x="20" y="202" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Tier-1 ONNX (Strict Hold)</text>
+<rect x="20" y="210" width="235" height="24" rx="4" fill="#1e293b"/>
+<rect x="20" y="210" width="136.0" height="24" rx="4" fill="#60a5fa"/>
+<text x="264" y="226" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">57.9%</text>
+<text x="20" y="270" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">S_stream Dual-Tier</text>
+<rect x="20" y="278" width="235" height="24" rx="4" fill="#1e293b"/>
+<rect x="20" y="278" width="156.9" height="24" rx="4" fill="#22c55e"/>
+<text x="264" y="294" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">66.8%</text>
+<text x="20" y="356" fill="#86efac" font-family="Segoe UI, Arial, sans-serif" font-size="11">Dual-Tier vs Tier-1 ONNX Hold: paired McNemar p_Holm = 1.91e-06</text>
+<text x="485" y="66" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Oracle Full Labels (Upper Bound)</text>
+<rect x="485" y="74" width="265" height="24" rx="4" fill="#1e293b"/>
+<rect x="485" y="74" width="153.4" height="24" rx="4" fill="#22c55e"/>
+<text x="758" y="90" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">0.5788</text>
+<text x="485" y="134" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Naive Assume Held = Fraud</text>
+<rect x="485" y="142" width="265" height="24" rx="4" fill="#1e293b"/>
+<rect x="485" y="142" width="138.5" height="24" rx="4" fill="#f59e0b"/>
+<text x="758" y="158" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">0.5228</text>
+<text x="485" y="202" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">IPS-Corrected (15% Audit)</text>
+<rect x="485" y="210" width="265" height="24" rx="4" fill="#1e293b"/>
+<rect x="485" y="210" width="76.8" height="24" rx="4" fill="#38bdf8"/>
+<text x="758" y="226" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">0.2899</text>
+<text x="485" y="270" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Censored (Drop Held Events)</text>
+<rect x="485" y="278" width="265" height="24" rx="4" fill="#1e293b"/>
+<rect x="485" y="278" width="18.4" height="24" rx="4" fill="#ef4444"/>
+<text x="758" y="294" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">0.0693</text>
+<text x="485" y="356" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="11">Censoring causes severe AUPRC collapse; 15% IPS restores calibration &amp; signal</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "architecture": "Tier-1 Continuous-Time Selective State-Space Model (D=16, 3 calibrated readout heads)",
+  "weights_file": "ssm_weights.npz",
+  "sha256": "031cc7286b93084019e5764d54dad84104bd360fa96c207eb4a2bf480cd80e63",
+  "feature_dim": 24,
+  "state_dim": 16,
+  "train_samples": 16000,
+  "val_samples": 4000,
+  "val_auprc": 0.994929,
+  "val_roc_auc": 0.999957,
+  "platt_coef": 0.995717,
+  "platt_intercept": -1.611638
+}

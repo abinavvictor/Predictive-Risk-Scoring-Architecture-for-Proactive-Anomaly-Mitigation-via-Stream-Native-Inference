@@ -1,0 +1,425 @@
+{
+  "study": "3-Seed Scaled Replay Benchmark (42,000 Events) & Tier-1 Model Family Comparison (ONNX GBDT vs. Continuous-Time SSM)",
+  "seeds": [
+    20260417,
+    20260418,
+    20260419
+  ],
+  "total_evaluated_events": 42000,
+  "total_chargebacks": 233,
+  "pooled_prevalence": 0.005548,
+  "hot_loop_gc_isolated_deadline_violations": 0,
+  "hot_loop_deadline_violation_rate": 0.0,
+  "tier1_ssm_canonical_microbenchmark": {
+    "count": 1500,
+    "mean_ms": 0.1513,
+    "p50_ms": 0.1309,
+    "p95_ms": 0.2479,
+    "p99_ms": 0.3454,
+    "p99_9_ms": 0.8823,
+    "max_ms": 1.2493,
+    "w_commit_ms": 8.0,
+    "deadline_violations": 0,
+    "deadline_violation_rate": 0.0
+  },
+  "aggregated_3seed_summary": {
+    "onnx_gbdt_overall_auprc_mean": 0.65902,
+    "onnx_gbdt_overall_auprc_sd": 0.16172,
+    "continuous_ssm_overall_auprc_mean": 0.79272,
+    "continuous_ssm_overall_auprc_sd": 0.09039,
+    "tier1_onnx_strict_hold_mitigation_mean": 0.57885,
+    "tier1_onnx_strict_hold_mitigation_sd": 0.15887,
+    "tier1_ssm_strict_hold_mitigation_mean": 0.51293,
+    "tier1_ssm_strict_hold_mitigation_sd": 0.036,
+    "dual_tier_mitigation_mean": 0.66766,
+    "dual_tier_mitigation_sd": 0.13751,
+    "post_drift_tier1_onnx_hold_mean": 0.32356,
+    "post_drift_tier1_onnx_hold_sd": 0.1199,
+    "post_drift_dual_tier_mean": 0.40141,
+    "post_drift_dual_tier_sd": 0.17863
+  },
+  "pooled_paired_mcnemar": {
+    "dual_tier_vs_baseline1_reactive": {
+      "n_paired_chargebacks": 233,
+      "rate_a": 0.66524,
+      "rate_b": 0.0,
+      "delta_rate_a_minus_b": 0.66524,
+      "contingency": {
+        "both_yes": 0,
+        "a_only": 155,
+        "b_only": 0,
+        "both_no": 78
+      },
+      "exact_p_value": 4.3790577010150533e-47,
+      "chi2_corrected_stat": 153.0065,
+      "chi2_corrected_p_value": 0.0,
+      "alpha": 0.05,
+      "significant_at_alpha": true,
+      "holm_bonferroni_p_value": 1.7516230804060213e-46,
+      "significant_after_holm": true
+    },
+    "dual_tier_vs_tier1_onnx_hold": {
+      "n_paired_chargebacks": 233,
+      "rate_a": 0.66524,
+      "rate_b": 0.57511,
+      "delta_rate_a_minus_b": 0.09013,
+      "contingency": {
+        "both_yes": 134,
+        "a_only": 21,
+        "b_only": 0,
+        "both_no": 78
+      },
+      "exact_p_value": 9.5367431640625e-07,
+      "chi2_corrected_stat": 19.0476,
+      "chi2_corrected_p_value": 1.2749674921042065e-05,
+      "alpha": 0.05,
+      "significant_at_alpha": true,
+      "holm_bonferroni_p_value": 1.9073486328125e-06,
+      "significant_after_holm": true
+    },
+    "dual_tier_vs_tier1_ssm_hold": {
+      "n_paired_chargebacks": 233,
+      "rate_a": 0.66524,
+      "rate_b": 0.51502,
+      "delta_rate_a_minus_b": 0.15021,
+      "contingency": {
+        "both_yes": 115,
+        "a_only": 40,
+        "b_only": 5,
+        "both_no": 73
+      },
+      "exact_p_value": 7.878384167270269e-08,
+      "chi2_corrected_stat": 25.6889,
+      "chi2_corrected_p_value": 4.011299329365059e-07,
+      "alpha": 0.05,
+      "significant_at_alpha": true,
+      "holm_bonferroni_p_value": 2.3635152501810808e-07,
+      "significant_after_holm": true
+    },
+    "post_drift_dual_tier_vs_tier1_onnx_hold": {
+      "n_paired_chargebacks": 112,
+      "rate_a": 0.38393,
+      "rate_b": 0.3125,
+      "delta_rate_a_minus_b": 0.07143,
+      "contingency": {
+        "both_yes": 35,
+        "a_only": 8,
+        "b_only": 0,
+        "both_no": 69
+      },
+      "exact_p_value": 0.0078125,
+      "chi2_corrected_stat": 6.125,
+      "chi2_corrected_p_value": 0.013328328780817578,
+      "alpha": 0.05,
+      "significant_at_alpha": true,
+      "holm_bonferroni_p_value": 0.0078125,
+      "significant_after_holm": true
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 20260417,
+      "eval_events": 14000,
+      "chargebacks": 79,
+      "prevalence": 0.005643,
+      "dual_tier_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.6675,
+        "p50_ms": 0.594,
+        "p95_ms": 1.1306,
+        "p99_ms": 1.4752,
+        "p99_9_ms": 1.9378,
+        "max_ms": 4.2916,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "ssm_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.7109,
+        "p50_ms": 0.5702,
+        "p95_ms": 1.2769,
+        "p99_ms": 2.6663,
+        "p99_9_ms": 14.169,
+        "max_ms": 41.8958,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "onnx_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 79,
+        "prevalence": 0.005643,
+        "auprc": 0.81404,
+        "auprc_ci95": [
+          0.74659,
+          0.87852
+        ],
+        "roc_auc": 0.99223,
+        "recall_at_1pct_fpr": 0.89873,
+        "recall_at_1pct_fpr_ci95": [
+          0.83544,
+          0.96203
+        ]
+      },
+      "ssm_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 79,
+        "prevalence": 0.005643,
+        "auprc": 0.87848,
+        "auprc_ci95": [
+          0.81874,
+          0.93363
+        ],
+        "roc_auc": 0.99016,
+        "recall_at_1pct_fpr": 0.93671,
+        "recall_at_1pct_fpr_ci95": [
+          0.87342,
+          0.98734
+        ]
+      },
+      "onnx_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 32,
+        "prevalence": 0.004571,
+        "auprc": 0.58102,
+        "auprc_ci95": [
+          0.43285,
+          0.72696
+        ],
+        "roc_auc": 0.9812,
+        "recall_at_1pct_fpr": 0.78125,
+        "recall_at_1pct_fpr_ci95": [
+          0.625,
+          0.9375
+        ]
+      },
+      "ssm_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 32,
+        "prevalence": 0.004571,
+        "auprc": 0.7092,
+        "auprc_ci95": [
+          0.56958,
+          0.83636
+        ],
+        "roc_auc": 0.97589,
+        "recall_at_1pct_fpr": 0.84375,
+        "recall_at_1pct_fpr_ci95": [
+          0.71875,
+          0.96875
+        ]
+      },
+      "mitigation_rates": {
+        "tier1_onnx_strict_hold": 0.73418,
+        "tier1_ssm_strict_hold": 0.53165,
+        "dual_tier_treatment": 0.81013,
+        "post_drift_tier1_onnx_hold": 0.40625,
+        "post_drift_dual_tier": 0.5625
+      }
+    },
+    {
+      "seed": 20260418,
+      "eval_events": 14000,
+      "chargebacks": 70,
+      "prevalence": 0.005,
+      "dual_tier_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.5734,
+        "p50_ms": 0.5069,
+        "p95_ms": 0.9452,
+        "p99_ms": 1.2409,
+        "p99_9_ms": 2.2311,
+        "max_ms": 70.1691,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "ssm_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.5039,
+        "p50_ms": 0.4738,
+        "p95_ms": 0.798,
+        "p99_ms": 1.0311,
+        "p99_9_ms": 1.7672,
+        "max_ms": 6.4616,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "onnx_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 70,
+        "prevalence": 0.005,
+        "auprc": 0.67167,
+        "auprc_ci95": [
+          0.57121,
+          0.78049
+        ],
+        "roc_auc": 0.97291,
+        "recall_at_1pct_fpr": 0.72857,
+        "recall_at_1pct_fpr_ci95": [
+          0.62857,
+          0.82857
+        ]
+      },
+      "ssm_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 70,
+        "prevalence": 0.005,
+        "auprc": 0.80135,
+        "auprc_ci95": [
+          0.72454,
+          0.88525
+        ],
+        "roc_auc": 0.99311,
+        "recall_at_1pct_fpr": 0.88571,
+        "recall_at_1pct_fpr_ci95": [
+          0.81429,
+          0.95714
+        ]
+      },
+      "onnx_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 37,
+        "prevalence": 0.005286,
+        "auprc": 0.51005,
+        "auprc_ci95": [
+          0.35557,
+          0.67686
+        ],
+        "roc_auc": 0.95107,
+        "recall_at_1pct_fpr": 0.54054,
+        "recall_at_1pct_fpr_ci95": [
+          0.37838,
+          0.72973
+        ]
+      },
+      "ssm_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 37,
+        "prevalence": 0.005286,
+        "auprc": 0.66491,
+        "auprc_ci95": [
+          0.54349,
+          0.80182
+        ],
+        "roc_auc": 0.98685,
+        "recall_at_1pct_fpr": 0.78378,
+        "recall_at_1pct_fpr_ci95": [
+          0.66149,
+          0.91892
+        ]
+      },
+      "mitigation_rates": {
+        "tier1_onnx_strict_hold": 0.58571,
+        "tier1_ssm_strict_hold": 0.47143,
+        "dual_tier_treatment": 0.65714,
+        "post_drift_tier1_onnx_hold": 0.37838,
+        "post_drift_dual_tier": 0.43243
+      }
+    },
+    {
+      "seed": 20260419,
+      "eval_events": 14000,
+      "chargebacks": 84,
+      "prevalence": 0.006,
+      "dual_tier_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.5653,
+        "p50_ms": 0.5099,
+        "p95_ms": 0.8891,
+        "p99_ms": 1.1057,
+        "p99_9_ms": 1.4876,
+        "max_ms": 6.5096,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "ssm_sync_latency": {
+        "count": 14000,
+        "mean_ms": 0.55,
+        "p50_ms": 0.4837,
+        "p95_ms": 0.8481,
+        "p99_ms": 1.4471,
+        "p99_9_ms": 10.1196,
+        "max_ms": 26.8759,
+        "w_commit_ms": 85.0,
+        "deadline_violations": 0,
+        "deadline_violation_rate": 0.0
+      },
+      "onnx_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 84,
+        "prevalence": 0.006,
+        "auprc": 0.49134,
+        "auprc_ci95": [
+          0.38659,
+          0.59
+        ],
+        "roc_auc": 0.89575,
+        "recall_at_1pct_fpr": 0.63095,
+        "recall_at_1pct_fpr_ci95": [
+          0.5119,
+          0.72619
+        ]
+      },
+      "ssm_overall_metrics": {
+        "n_total": 14000,
+        "n_positives": 84,
+        "prevalence": 0.006,
+        "auprc": 0.69832,
+        "auprc_ci95": [
+          0.59873,
+          0.7795
+        ],
+        "roc_auc": 0.94775,
+        "recall_at_1pct_fpr": 0.77381,
+        "recall_at_1pct_fpr_ci95": [
+          0.67857,
+          0.85714
+        ]
+      },
+      "onnx_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 43,
+        "prevalence": 0.006143,
+        "auprc": 0.17892,
+        "auprc_ci95": [
+          0.07854,
+          0.31808
+        ],
+        "roc_auc": 0.79987,
+        "recall_at_1pct_fpr": 0.34884,
+        "recall_at_1pct_fpr_ci95": [
+          0.16279,
+          0.51163
+        ]
+      },
+      "ssm_post_drift_metrics": {
+        "n_total": 7000,
+        "n_positives": 43,
+        "prevalence": 0.006143,
+        "auprc": 0.41095,
+        "auprc_ci95": [
+          0.26323,
+          0.56626
+        ],
+        "roc_auc": 0.89886,
+        "recall_at_1pct_fpr": 0.5814,
+        "recall_at_1pct_fpr_ci95": [
+          0.44186,
+          0.72093
+        ]
+      },
+      "mitigation_rates": {
+        "tier1_onnx_strict_hold": 0.41667,
+        "tier1_ssm_strict_hold": 0.53571,
+        "dual_tier_treatment": 0.53571,
+        "post_drift_tier1_onnx_hold": 0.18605,
+        "post_drift_dual_tier": 0.2093
+      }
+    }
+  ],
+  "wall_clock_seconds": 141.407
+}

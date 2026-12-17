@@ -9,11 +9,13 @@ Exposes:
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from src.config import StreamConfig
 from src.fsm.guards import verify_fsm_is_dag
@@ -26,6 +28,7 @@ from src.state.rocksdb_store import PartitionedVelocityStateStore
 from src.streaming.broker import InMemoryKafkaCluster
 
 DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[2] / "artifacts" / "models" / "tier1_onnx"
+DASHBOARD_HTML_PATH = Path(__file__).resolve().parents[1] / "dashboard" / "index.html"
 
 
 class _FallbackScorer:
@@ -78,6 +81,10 @@ def create_app(
         description="Deadline-bounded dual-tier stream-native inference & observability API",
     )
 
+    @app.get("/", response_class=HTMLResponse)
+    def dashboard() -> str:
+        return DASHBOARD_HTML_PATH.read_text(encoding="utf-8")
+
     @app.get("/health")
     def health() -> dict[str, Any]:
         return {
@@ -117,6 +124,33 @@ def create_app(
             }
         except Exception as exc:  # noqa: BLE001
             raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    @app.post("/simulate-spike")
+    def simulate_spike(event: AuthEvent, sleep_ms: float = 220.0) -> dict[str, Any]:
+        """Inject an adversarial Tier-1 stall to demonstrate Theorem 1 live (T_total <= W_commit)."""
+
+        class _SpikeScorer:
+            def score(self, features: EnrichedFeatureVector) -> Tier1Output:
+                time.sleep(min(1000.0, max(10.0, sleep_ms)) / 1000.0)
+                return Tier1Output(p_risk=0.95, u=0.05, status=Tier1Status.OK, inference_ms=sleep_ms)
+
+        spike_proc = StreamNativeRiskProcessor(
+            config=cfg,
+            state_store=store,
+            tier1_scorer=_SpikeScorer(),
+            broker=broker,
+            repository=repo,
+            enable_async_escalation=False,
+        )
+        try:
+            verdict = spike_proc.process_event(event)
+            return {
+                "injected_stall_ms": sleep_ms,
+                "theorem1_deadline_met": verdict.deadline_met,
+                "sync_verdict": verdict.model_dump(),
+            }
+        finally:
+            spike_proc.close()
 
     return app
 

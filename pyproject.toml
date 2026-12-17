@@ -41,6 +41,7 @@ dev = [
 stream-risk = "main:cli_main"
 stream-train-tier1 = "scripts.train_tier1_onnx:main"
 stream-replay-eval = "scripts.run_replay_benchmark:main"
+stream-multiseed = "scripts.run_multiseed_and_ssm_study:main"
 stream-validity = "scripts.run_validity_studies:main"
 stream-telemetry = "src.api.telemetry_api:run_server"
 

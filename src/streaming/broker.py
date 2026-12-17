@@ -216,3 +216,70 @@ class InMemoryKafkaCluster:
                     for gid, g in self._groups.items()
                 },
             }
+
+
+class ConfluentKafkaAdapter:
+    """Production Apache Kafka bridge matching InMemoryKafkaCluster's pause()/resume() contract.
+
+    Requires optional dependency `confluent-kafka` (`uv sync --extra kafka`).
+    Preserves exact Table 1 SHA-256 partition assignment and Kafka Consumer.pause()/resume()
+    back-pressure coordination against live Apache Kafka brokers (docker-compose.yml).
+    """
+
+    def __init__(
+        self,
+        bootstrap_servers: str = "localhost:9092",
+        group_id: str = "sentinel-stream-risk-workers",
+        num_partitions: int = 12,
+        max_poll_interval_ms: int = 300000,
+    ) -> None:
+        try:
+            from confluent_kafka import Consumer, Producer, TopicPartition
+        except ImportError as exc:
+            raise ImportError(
+                "confluent-kafka is required for live Kafka mode. Install with: uv sync --extra kafka"
+            ) from exc
+
+        self._TopicPartition = TopicPartition
+        self.num_partitions = num_partitions
+        self.group_id = group_id
+        self._producer = Producer(
+            {
+                "bootstrap.servers": bootstrap_servers,
+                "enable.idempotence": True,
+                "acks": "all",
+                "linger.ms": 1,
+            }
+        )
+        self._consumer = Consumer(
+            {
+                "bootstrap.servers": bootstrap_servers,
+                "group.id": group_id,
+                "auto.offset.reset": "latest",
+                "enable.auto.commit": False,
+                "max.poll.interval.ms": max_poll_interval_ms,
+            }
+        )
+
+    def produce_json(self, topic: str, key: str, payload_json: str) -> int:
+        part = cryptographic_partition(key, self.num_partitions)
+        self._producer.produce(
+            topic=topic,
+            key=key.encode("utf-8"),
+            value=payload_json.encode("utf-8"),
+            partition=part,
+        )
+        self._producer.poll(0)
+        return part
+
+    def pause(self, topic: str, partitions: set[int]) -> None:
+        tps = [self._TopicPartition(topic, p) for p in partitions]
+        self._consumer.pause(tps)
+
+    def resume(self, topic: str, partitions: set[int]) -> None:
+        tps = [self._TopicPartition(topic, p) for p in partitions]
+        self._consumer.resume(tps)
+
+    def close(self) -> None:
+        self._producer.flush(timeout=2.0)
+        self._consumer.close()

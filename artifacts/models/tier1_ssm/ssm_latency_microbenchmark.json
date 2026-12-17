@@ -1,0 +1,27 @@
+{
+  "model_metadata": {
+    "architecture": "Tier-1 Continuous-Time Selective State-Space Model (D=16, 3 calibrated readout heads)",
+    "weights_file": "ssm_weights.npz",
+    "sha256": "031cc7286b93084019e5764d54dad84104bd360fa96c207eb4a2bf480cd80e63",
+    "feature_dim": 24,
+    "state_dim": 16,
+    "train_samples": 16000,
+    "val_samples": 4000,
+    "val_auprc": 0.994929,
+    "val_roc_auc": 0.999957,
+    "platt_coef": 0.995717,
+    "platt_intercept": -1.611638
+  },
+  "ssm_inference_microbenchmark_1500_events": {
+    "count": 1500,
+    "mean_ms": 0.1513,
+    "p50_ms": 0.1309,
+    "p95_ms": 0.2479,
+    "p99_ms": 0.3454,
+    "p99_9_ms": 0.8823,
+    "max_ms": 1.2493,
+    "w_commit_ms": 8.0,
+    "deadline_violations": 0,
+    "deadline_violation_rate": 0.0
+  }
+}

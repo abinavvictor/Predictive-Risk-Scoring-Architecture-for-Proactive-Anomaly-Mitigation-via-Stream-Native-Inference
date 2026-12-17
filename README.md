@@ -1,9 +1,9 @@
 # Predictive Risk-Scoring Architecture for Proactive Anomaly Mitigation via Stream-Native Inference ($S_{\text{stream}}$)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-21%20passed-2ea44f)](tests/)
-[![ONNX Runtime](https://img.shields.io/badge/Tier--1-ONNX%20Runtime%20p99%200.28ms-005CED)](artifacts/models/tier1_onnx/tier1_latency_microbenchmark.json)
-[![Commit Window](https://img.shields.io/badge/W__commit-85ms%20%280%25%20burst%20violations%29-FF6F00)](artifacts/benchmarks/section5_replay_benchmark.json)
+[![Tests](https://img.shields.io/badge/tests-25%20passed-2ea44f)](tests/)
+[![ONNX Runtime](https://img.shields.io/badge/Tier--1-ONNX%200.28ms%20%7C%20SSM%200.35ms%20p99-005CED)](artifacts/models/tier1_onnx/tier1_latency_microbenchmark.json)
+[![Commit Window](https://img.shields.io/badge/W__commit-85ms%20%280%2F42k%20violations%29-FF6F00)](artifacts/benchmarks/multiseed_and_ssm_study.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](pyproject.toml)
 
 > Reference implementation, formal verification suite, and reproducible replay evaluation protocol supporting the research paper:
@@ -64,32 +64,38 @@ flowchart LR
 |---|---|---|
 | **Section 3.1 & Table 1** | [`src/streaming/topics.py`](src/streaming/topics.py), [`src/streaming/broker.py`](src/streaming/broker.py), [`docker-compose.yml`](docker-compose.yml) | Exact Table 1 Kafka topic registry, SHA-256 cryptographic co-partitioning, consumer-group heartbeat & `max.poll.interval.ms` rebalance tracking, plus KRaft Kafka + Postgres Docker stack |
 | **Section 3.1 State Store** | [`src/state/rocksdb_store.py`](src/state/rocksdb_store.py), [`sql/schema.sql`](sql/schema.sql), [`src/state/repository.py`](src/state/repository.py) | Partition-aligned $O(1)$ time-bucketed prefix scans ($\le 24$ buckets/window) for 1m/15m/1h/24h velocity & Haversine geographic velocity, compacted changelog failover, and SQLite/PostgreSQL audit writeback |
-| **Section 3.2 Dual-Tier Models** | [`src/models/tier1_onnx.py`](src/models/tier1_onnx.py), [`src/models/tier2_auditor.py`](src/models/tier2_auditor.py) | 3-head Platt-calibrated ONNX Runtime GBDT fast scorer ($p_{\text{risk}}, u$) + asynchronous merchant-keyed neuro-symbolic Tier-2 Auditor with Sentinel Recover $v_{\text{ver}}$ checkpoint |
+| **Section 3.2 Dual-Tier Models** | [`src/models/tier1_onnx.py`](src/models/tier1_onnx.py), [`src/models/tier1_ssm.py`](src/models/tier1_ssm.py), [`src/models/tier2_auditor.py`](src/models/tier2_auditor.py) | Dual Tier-1 scorers (3-head Platt-calibrated ONNX GBDT + Continuous-Time Selective SSM inspired by Mamba/LTC [8, 9]) + asynchronous merchant-keyed neuro-symbolic Tier-2 Auditor |
 | **Section 3.3 Back-Pressure** | [`src/streaming/backpressure.py`](src/streaming/backpressure.py) | Bounded ring buffer ($C_{\max}$), EMA Tier-1 latency tracker ($\hat{L}_{\text{inf}}$), `0.8·C_max` / `0.6·W_commit` shedding trigger, and `0.4·C_max` hysteresis Kafka `pause()`/`resume()` |
 | **Section 4, Eq. (2)–(3), Alg. 1** | [`src/fsm/guards.py`](src/fsm/guards.py), [`src/fsm/rules.py`](src/fsm/rules.py), [`src/fsm/stream_fsm.py`](src/fsm/stream_fsm.py) | Exact line-by-line Algorithm 1 DAG FSM, $g_{\text{budget}}$, $g_\tau$, finite depth-5 acyclic rule tree $R_{\text{det}}$, interruptible deadline execution, and `UnboundedStreamProcessor` (Baseline 2) |
 | **Section 5 Replay Protocol** | [`src/evaluation/dataset_generator.py`](src/evaluation/dataset_generator.py), [`src/evaluation/metrics.py`](src/evaluation/metrics.py), [`src/evaluation/replay_harness.py`](src/evaluation/replay_harness.py) | Hash-locked `< 0.5%` temporal replay corpus, all 4 experimental conditions, $1\times/5\times/10\times$ burst stress tests, bootstrap 95% CIs, paired McNemar's test, and Holm-Bonferroni FWER |
 | **Section 6 Validity Studies** | [`src/evaluation/validity_studies.py`](src/evaluation/validity_studies.py) | Empirical evaluation of (i) RocksDB state recovery sensitivity to changelog compaction intervals and (ii) Tier-1 retraining feedback bias (Oracle vs. Censored vs. Naive vs. IPS) |
-| **Formal & Integration Tests** | [`tests/`](tests/) | 21 automated tests verifying DAG acyclicity, Lemma 1, Theorem 1 under 300ms hangs/crashes/NaNs, real ONNX export (`< 8 ms` p99), back-pressure hysteresis, and evaluation protocol invariants |
+| **Live Telemetry Console** | [`src/api/telemetry_api.py`](src/api/telemetry_api.py), [`src/dashboard/index.html`](src/dashboard/index.html) | Interactive FastAPI observability UI (`/`, `/health`, `/topology`, `/metrics`, `/score`, `/simulate-spike`) for live Theorem 1 verification |
+| **Companion Technical Report** | [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md), [`docs/FORMAL_SPECIFICATION.md`](docs/FORMAL_SPECIFICATION.md), [`docs/EVALUATION_PROTOCOL.md`](docs/EVALUATION_PROTOCOL.md) | Full 3-seed (42,000-event) empirical report, GBDT vs. SSM comparison, formal proof traceability, and reproducible protocol |
+| **Formal & Integration Tests** | [`tests/`](tests/) | 25 automated tests verifying DAG acyclicity, Lemma 1, Theorem 1 under 300ms hangs/crashes/NaNs, real ONNX & SSM models (`< 8 ms` p99), SQLAlchemy persistence, dashboard spike simulation, and evaluation stats |
 
 ---
 
 ## Reproducible Local Replay Benchmark Results
 
-> Full machine-readable reports:
-> - Tier-1 ONNX microbenchmark: [`artifacts/models/tier1_onnx/tier1_latency_microbenchmark.json`](artifacts/models/tier1_onnx/tier1_latency_microbenchmark.json)
-> - Section 5 replay benchmark: [`artifacts/benchmarks/section5_replay_benchmark.json`](artifacts/benchmarks/section5_replay_benchmark.json)
-> - Section 6 validity studies: [`artifacts/benchmarks/section6_validity_studies.json`](artifacts/benchmarks/section6_validity_studies.json)
-> - Corpus SHA-256 manifest: [`artifacts/replay_corpus/corpus_manifest.json`](artifacts/replay_corpus/corpus_manifest.json)
+> Full machine-readable reports & companion technical report:
+> - **Companion Technical Report (Section 7):** [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
+> - Tier-1 ONNX & SSM microbenchmarks: [`tier1_latency_microbenchmark.json`](artifacts/models/tier1_onnx/tier1_latency_microbenchmark.json), [`ssm_latency_microbenchmark.json`](artifacts/models/tier1_ssm/ssm_latency_microbenchmark.json)
+> - Section 5 replay & 3-seed 42k study: [`section5_replay_benchmark.json`](artifacts/benchmarks/section5_replay_benchmark.json), [`multiseed_and_ssm_study.json`](artifacts/benchmarks/multiseed_and_ssm_study.json)
+> - Section 6 validity studies: [`section6_validity_studies.json`](artifacts/benchmarks/section6_validity_studies.json)
+> - Corpus SHA-256 manifest: [`corpus_manifest.json`](artifacts/replay_corpus/corpus_manifest.json)
 
-### 1. Tier-1 ONNX Runtime Microbenchmark (1,500 Events, CPU Execution Provider)
+![Burst Tail Latency Comparison](artifacts/figures/burst_tail_latency.svg)
 
-| Metric | Measured Result | Paper Target (Section 3.2) |
-|---|---:|---:|
-| ONNX Runtime `p50` latency | **`0.159 ms`** | — |
-| ONNX Runtime `p95` latency | **`0.192 ms`** | — |
-| ONNX Runtime `p99` latency | **`0.284 ms`** | `< 8.0 ms` |
-| ONNX Runtime `max` latency | **`0.399 ms`** | — |
-| Validation AUPRC / ROC-AUC (`N = 4,000`) | `0.9742` / `0.9998` | Calibrated $p_{\text{risk}} \in [0, 1]$ |
+![3-Seed Pre-Dispute Mitigation and Section 6 Feedback Bias](artifacts/figures/mitigation_and_validity.svg)
+
+### 1. Tier-1 Model Family Microbenchmarks (1,500 Events, CPU) & 3-Seed AUPRC
+
+| Tier-1 Model Family (Section 3.2) | `p50` (ms) | `p95` (ms) | `p99` (ms) | `max` (ms) | Paper Target | 3-Seed Overall AUPRC (42k Events) |
+|---|---:|---:|---:|---:|---:|---:|
+| **ONNX Runtime GBDT Ensemble (3 heads)** | `0.159` | `0.192` | **`0.284`** | `0.399` | `< 8.0 ms` | `0.6590 ± 0.1617` |
+| **Continuous-Time Selective SSM ($D=16$, Refs [8, 9])** | `0.131` | `0.248` | **`0.345`** | `1.249` | `< 8.0 ms` | **`0.7927 ± 0.0904`** (`+13.4 pp`) |
+
+*Hot-loop GC-isolated compliance across 3 seeds (`42,000` consecutive held-out events):* **`0 / 42,000` (`0.0000%`)** deadline violations (`W_commit = 85 ms`). Pooled 3-seed paired McNemar tests (`233` chargebacks; `112` post-drift): Dual-Tier (`66.52%`) beats Reactive (`0.00%`, $p_{\text{Holm}} = 1.75 \times 10^{-46}$), Tier-1 ONNX Hold (`57.51%`, $p_{\text{Holm}} = 1.91 \times 10^{-6}$), Tier-1 SSM Hold (`51.50%`, $p_{\text{Holm}} = 2.36 \times 10^{-7}$), and post-drift Tier-1 ONNX Hold (`38.39%` vs `31.25%`, $p_{\text{Holm}} = 0.0078$).
 
 ### 2. Burst-Load Tail Latency & Consumer-Group Rebalance Stability ($W_{\text{commit}} = 85\text{ ms}$)
 
@@ -149,15 +155,16 @@ git clone https://github.com/abinavvictor/predictive-risk-scoring-stream.git
 cd predictive-risk-scoring-stream
 uv sync --python 3.12
 
-# Verify all 21 formal-property & integration tests
+# Verify all 25 formal-property & integration tests
 uv run pytest -v
 
-# Reproduce Tier-1 ONNX export, Section 5 replay benchmark, and Section 6 validity studies
+# Reproduce Tier-1 ONNX export, Section 5 replay, Section 6 validity, and 3-seed SSM study + SVG plots
 uv run python scripts/train_tier1_onnx.py
 uv run python scripts/run_replay_benchmark.py
 uv run python scripts/run_validity_studies.py
+uv run python scripts/run_multiseed_and_ssm_study.py
 
-# Inspect Table 1 Kafka topology or launch live FastAPI telemetry server (http://127.0.0.1:8090/docs)
+# Inspect Table 1 Kafka topology or launch live interactive dashboard (http://127.0.0.1:8090/)
 uv run python main.py topology
 uv run python main.py serve
 

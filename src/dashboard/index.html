@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S_stream Live Telemetry &amp; Deadline-Guard Console</title>
+  <style>
+    :root {
+      --bg: #0b1020; --card: #121a30; --border: #253252;
+      --text: #e6edf7; --muted: #93a4c3;
+      --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.88rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .val { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+    .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); } .info { color: var(--blue); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      background: #1d4ed8; color: #fff; border: none; padding: 10px 16px; border-radius: 8px;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    button.warn-btn { background: #b45309; }
+    button.red-btn { background: #b91c1c; }
+    button:hover { opacity: 0.9; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    pre { background: #070b16; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>S_stream Predictive Risk-Scoring Console</h1>
+        <div class="sub">Deadline-Bounded Dual-Tier Stream-Native Inference (W_commit = 85 ms, DAG-Verified FSM)</div>
+      </div>
+      <div id="health-pill" class="sub">Loading...</div>
+    </header>
+
+    <div class="grid">
+      <div class="card"><div class="label">Commit Ceiling (W_commit)</div><div id="w-commit" class="val info">—</div></div>
+      <div class="card"><div class="label">EMA Tier-1 Latency (L̂_inf)</div><div id="ema-lat" class="val ok">—</div></div>
+      <div class="card"><div class="label">Back-Pressure State</div><div id="bp-state" class="val ok">—</div></div>
+      <div class="card"><div class="label">Audit Trajectories / Tier-2</div><div id="audit-cnt" class="val">—</div></div>
+    </div>
+
+    <div class="controls">
+      <button onclick="sendSample('normal')">Send Benign Auth Event</button>
+      <button class="warn-btn" onclick="sendSample('borderline')">Send Borderline Gray-Zone Event (Tier-2 Escalation)</button>
+      <button class="red-btn" onclick="sendSample('spike')">Inject 220ms Model Stall (Verify Theorem 1 &le; 85ms)</button>
+      <button onclick="refreshAll()">Refresh Telemetry</button>
+    </div>
+
+    <div class="card" style="margin-bottom: 18px;">
+      <div class="label">Last S_stream Execution Trace &amp; Disposition</div>
+      <pre id="last-result">Click any button above to run Algorithm 1 live against Tier-1 ONNX + Tier-2 Auditor.</pre>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom: 8px;">Table 1 Kafka Topic Topology &amp; Live Message Counts</div>
+      <table>
+        <thead><tr><th>Topic</th><th>Partition Key</th><th>Guarantees</th><th>Budget</th><th>Messages</th></tr></thead>
+        <tbody id="topic-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function refreshAll() {
+      const [h, m, t] = await Promise.all([
+        fetch('/health').then(r => r.json()),
+        fetch('/metrics').then(r => r.json()),
+        fetch('/topology').then(r => r.json()),
+      ]);
+      document.getElementById('health-pill').innerHTML =
+        `Backend: <code>${h.model_backend}</code> &middot; DAG: <strong class="ok">${h.fsm_is_dag}</strong>`;
+      document.getElementById('w-commit').textContent = `${h.w_commit_ms} ms`;
+      document.getElementById('ema-lat').textContent = `${m.ema_tier1_latency_ms} ms`;
+      const bpEl = document.getElementById('bp-state');
+      bpEl.textContent = m.backpressure_active ? 'SHEDDING (PAUSED)' : 'NOMINAL';
+      bpEl.className = 'val ' + (m.backpressure_active ? 'warn' : 'ok');
+      document.getElementById('audit-cnt').textContent =
+        `${m.audit_counts.risk_audit_trajectories} / ${m.audit_counts.proactive_mitigations}`;
+
+      const tbody = document.getElementById('topic-rows');
+      tbody.innerHTML = Object.entries(t.topics).map(([name, info]) => `
+        <tr>
+          <td><code>${name}</code></td>
+          <td><code>${info.partition_key}</code></td>
+          <td>${info.guarantees}</td>
+          <td>${info.budget_ms === null ? 'Async' : '&le; ' + info.budget_ms + ' ms'}</td>
+          <td><strong>${info.message_count}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    async function sendSample(mode) {
+      const id = 'tx_ui_' + Math.random().toString(16).slice(2, 10);
+      const now = Date.now() / 1000;
+      const base = {
+        tx_id: id,
+        card_token_hash: mode === 'borderline' ? 'card_gray_demo_01' : 'card_demo_01',
+        merchant_id: mode === 'borderline' ? 'mrc_0002' : 'mrc_0042',
+        mcc: mode === 'borderline' ? '5967' : '5411',
+        amount_usd: mode === 'borderline' ? 420.0 : 58.25,
+        event_timestamp: now,
+        latitude: 40.7128,
+        longitude: -74.0060,
+        device_trust_score: mode === 'borderline' ? 0.52 : 0.93,
+        avs_match: true,
+        cvv_match: true,
+        prior_dispute_count_90d: mode === 'borderline' ? 2 : 0,
+        merchant_dispute_rate_30d: mode === 'borderline' ? 0.038 : 0.003,
+        card_age_days: mode === 'borderline' ? 25 : 640,
+      };
+      const url = mode === 'spike' ? '/simulate-spike?sleep_ms=220' : '/score';
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(base),
+      }).then(r => r.json());
+      document.getElementById('last-result').textContent = JSON.stringify(resp, null, 2);
+      await refreshAll();
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
