@@ -14,7 +14,7 @@
 
 Autonomous financial dispute-resolution systems like Sentinel Recover operate reactively—invoked days or weeks after settlement via a chargeback webhook. Moving upstream onto live payment authorization and clearing streams exposes three structural failure modes absent from webhook orchestration: **unbounded tail latency vs. hard `< 100 ms` commit windows**, **state drift across Kafka partition rebalances**, and **non-stationary tail-distribution concept drift (`< 0.5%` prevalence)**.
 
-**`predictive-risk-scoring-stream`** implements the complete **$S_{\text{stream}}$ Dual-Tier Stream-Native Architecture**: a deadline-bounded timed deterministic-stochastic state machine embedded in partitioned Kafka workers, pairing a sub-millisecond ONNX Runtime Tier-1 fast scorer with adaptive back-pressure load shedding (`pause()`/`resume()` hysteresis), RocksDB-aligned $O(1)$ time-bucketed velocity state, and asynchronous Tier-2 neuro-symbolic Auditor escalation.
+**`Predictive Risk-Scoring Architecture for Proactive Anomaly Mitigation via Stream-Native Inference`** implements the complete **$S_{\text{stream}}$ Dual-Tier Stream-Native Architecture**: a deadline-bounded timed deterministic-stochastic state machine embedded in partitioned Kafka workers, pairing a sub-millisecond ONNX Runtime Tier-1 fast scorer with adaptive back-pressure load shedding (`pause()`/`resume()` hysteresis), RocksDB-aligned $O(1)$ time-bucketed velocity state, and asynchronous Tier-2 neuro-symbolic Auditor escalation.
 
 ---
 
@@ -151,8 +151,8 @@ Evaluated across `12,000` held-out chronological events (`6,000` pre-drift + `6,
 
 ```bash
 # Clone & install pinned Python 3.12 environment
-git clone https://github.com/abinavvictor/predictive-risk-scoring-stream.git
-cd predictive-risk-scoring-stream
+git clone https://github.com/abinavvictor/Predictive-Risk-Scoring-Architecture-for-Proactive-Anomaly-Mitigation-via-Stream-Native-Inference.git
+cd Predictive-Risk-Scoring-Architecture-for-Proactive-Anomaly-Mitigation-via-Stream-Native-Inference
 uv sync --python 3.12
 
 # Verify all 25 formal-property & integration tests
@@ -181,6 +181,6 @@ docker compose up -d
   title   = {Predictive Risk-Scoring Architecture for Proactive Anomaly Mitigation via Stream-Native Inference},
   author  = {Korati, Elizah Krupa Abhinav Victor},
   year    = {2026},
-  url     = {https://github.com/abinavvictor/predictive-risk-scoring-stream}
+  url     = {https://github.com/abinavvictor/Predictive-Risk-Scoring-Architecture-for-Proactive-Anomaly-Mitigation-via-Stream-Native-Inference}
 }
 ```

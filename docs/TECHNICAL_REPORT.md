@@ -2,7 +2,7 @@
 
 **Author:** Elizah Krupa Abhinav Victor Korati (`github.com/abinavvictor`)  
 **Companion Paper:** *"Predictive Risk-Scoring Architecture for Proactive Anomaly Mitigation via Stream-Native Inference"* (2026)  
-**Repository:** `predictive-risk-scoring-stream`
+**Repository:** `Predictive-Risk-Scoring-Architecture-for-Proactive-Anomaly-Mitigation-via-Stream-Native-Inference`
 
 ---
 
